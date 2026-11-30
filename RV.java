@@ -78,7 +78,7 @@ public class RV {
         hayNovedad.release(); // quizas ahora se pueda atender a alguien
     }
 
-    /** Hilo del encargado: se queda trabajando hasta que lo interrumpan. */
+    // Hilo del encargado: se queda trabajando hasta que lo interrumpan.
     public void darEquipo(Encargado encargado) throws InterruptedException {
         boolean seguir = true;
         while (seguir) {

@@ -52,9 +52,9 @@ public class areaJuegos {
         Puesto puesto = libres.take(); // encargado libre; el exclusivo del canal
         boolean cuponRecibido = false;
         try {
-            Cupon cupon = (Cupon) puesto.canal.exchange(ficha);        // intercambio 1: ficha <-> cupon
+            Cupon cupon = (Cupon) puesto.canal.exchange(ficha);        // intercambio 1: ficha x cupon
             cuponRecibido = true;
-            String premio = (String) puesto.canal.exchange(cupon);     // intercambio 2: cupon <-> premio
+            String premio = (String) puesto.canal.exchange(cupon);     // intercambio 2: cupon x premio
             System.out.println(vis.getNombre() + " canjeo su cupon y recibio: " + premio);
         } finally {
             // Si fallo antes del intercambio 1 el encargado sigue esperando: el puesto se devuelve aca.

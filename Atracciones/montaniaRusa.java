@@ -9,7 +9,7 @@ import tpoConcurrente.entidades.Visitante;
 public class montaniaRusa extends atraccion {
     
     private static final int CAP_ASIENTOS = 5;
-    private static final int CAP_ESPERA = 8;          // espacio de espera (ajustable)
+    private static final int CAP_ESPERA = 3;          //No especifica, se modelo a criterio propio
     private static final long DURACION_VIAJE_MS = 1500;
 
     private final Lock lock = new ReentrantLock(true);

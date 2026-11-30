@@ -1,7 +1,6 @@
 package tpoConcurrente;
 import java.util.concurrent.BrokenBarrierException;
 import java.util.concurrent.CyclicBarrier;
-import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadLocalRandom;
 import tpoConcurrente.entidades.Visitante;
 
@@ -51,7 +50,7 @@ public class comedor {
         }
     }
 
-    /** Asigna mesa. @return indice de mesa o -1 si no hay lugar. */
+    // Asigna mesa. @return indice de mesa o -1 si no hay lugar.
     private synchronized int sentar(Visitante vis) {
         if (cerrado) return -1;
         int elegida = -1;
@@ -92,7 +91,7 @@ public class comedor {
         return false;
     }
 
-    /** Cierra el comedor y libera a quienes esperan una mesa incompleta. */
+    // Cierra el comedor y libera a quienes esperan una mesa incompleta.
     public void cerrar() throws InterruptedException {
         synchronized (this) { cerrado = true; }
         while (hayOcupantes()) {

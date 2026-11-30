@@ -12,10 +12,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class ParqueMain {
     private static final int K_MOLINETES = 3;
-    private static final int CANT_VISITANTES = 150;
+    private static final int CANT_VISITANTES = 300;
     private static final long MS_POR_HORA = 5000;
-    private static final long INTERVALO_FUNCION_MS = 8000;
-    private static final int CANT_MESAS = 3;
+    private static final long INTERVALO_FUNCION_MS = 6000;
+    private static final int CANT_MESAS = 5;
     private static final long ESPERA_TREN_MS = MS_POR_HORA / 12; // 5 minutos simulados
     private static final long ESPERA_BARCO_MS = MS_POR_HORA / 4;
 
@@ -78,7 +78,7 @@ public class ParqueMain {
 
         // --- Actividades que puede elegir un visitante ---
         List<Actividad> actividades = new ArrayList<>();
-        actividades.add(vis -> { // shopping
+        actividades.add(vis -> { // Simulacion de shopping, solo duerme al hilo.
             System.out.println(vis.getNombre() + " esta en el shopping");
             Thread.sleep(1000);
         });
